@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - PL Catering</title>
+  <style>
+    body { 
+      font-family: Arial, sans-serif; 
+      margin: 0; 
+      background: #f7f7f7; 
+    }
+    .header {
+      background: linear-gradient(120deg, orange, #ff5e62, #36d1c4);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .notification-card {
+      background: white;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-left: 4px solid #009688;
+    }
+    .notification-card.booking {
+      border-left-color: #ff5e62;
+    }
+    .notification-card.contact {
+      border-left-color: #36d1c4;
+    }
+    .notification-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .notification-type {
+      background: #009688;
+      color: white;
+      padding: 5px 10px;
+      border-radius: 15px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .notification-type.booking {
+      background: #ff5e62;
+    }
+    .notification-type.contact {
+      background: #36d1c4;
+    }
+    .notification-time {
+      color: #666;
+      font-size: 12px;
+    }
+    .notification-content {
+      line-height: 1.6;
+    }
+    .notification-actions {
+      margin-top: 15px;
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .btn-primary {
+      background: #009688;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #007a6e;
+    }
+    .btn-secondary {
+      background: #ff5e62;
+      color: white;
+    }
+    .btn-secondary:hover {
+      background: #e54b4f;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    .stat-card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .stat-number {
+      font-size: 2em;
+      font-weight: bold;
+      color: #009688;
+    }
+    .stat-label {
+      color: #666;
+      margin-top: 5px;
+    }
+    .refresh-btn {
+      background: #009688;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    .refresh-btn:hover {
+      background: #007a6e;
+    }
+    .no-notifications {
+      text-align: center;
+      color: #666;
+      padding: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>PL Catering</h1>
+    <p>Notification Dashboard</p>
+  </div>
+
+  <div class="container">
+    <button class="refresh-btn" onclick="loadNotifications()">🔄 Refresh Notifications</button>
+    
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-number" id="totalBookings">0</div>
+        <div class="stat-label">Total Bookings</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="totalContacts">0</div>
+        <div class="stat-label">Total Contacts</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number" id="todayNotifications">0</div>
+        <div class="stat-label">Today's Notifications</div>
+      </div>
+    </div>
+
+    <div id="notificationsContainer">
+      <div class="no-notifications">
+        <h3>No notifications yet</h3>
+        <p>Notifications will appear here when customers submit booking or contact forms.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample notifications data (in a real app, this would come from a database)
+    let notifications = [
+      {
+        id: 1,
+        type: 'booking',
+        customerName: 'John Doe',
+        customerEmail: 'john@example.com',
+        customerPhone: '+1234567890',
+        eventDate: '2024-02-15',
+        eventTime: '18:00',
+        guests: 50,
+        message: 'Wedding reception for 50 guests',
+        timestamp: new Date('2024-01-20T10:30:00'),
+        status: 'new'
+      },
+      {
+        id: 2,
+        type: 'contact',
+        customerName: 'Jane Smith',
+        customerEmail: 'jane@example.com',
+        message: 'Interested in catering for a corporate event next month. Can you provide a quote?',
+        timestamp: new Date('2024-01-20T09:15:00'),
+        status: 'new'
+      }
+    ];
+
+    function loadNotifications() {
+      const container = document.getElementById('notificationsContainer');
+      
+      if (notifications.length === 0) {
+        container.innerHTML = `
+          <div class="no-notifications">
+            <h3>No notifications yet</h3>
+            <p>Notifications will appear here when customers submit booking or contact forms.</p>
+          </div>
+        `;
+        return;
+      }
+
+      // Sort notifications by timestamp (newest first)
+      notifications.sort((a, b) => b.timestamp - a.timestamp);
+
+      container.innerHTML = notifications.map(notification => {
+        const isBooking = notification.type === 'booking';
+        const isContact = notification.type === 'contact';
+        
+        let content = '';
+        let actions = '';
+
+        if (isBooking) {
+          content = `
+            <p><strong>Customer:</strong> ${notification.customerName}</p>
+            <p><strong>Email:</strong> <a href="mailto:${notification.customerEmail}">${notification.customerEmail}</a></p>
+            <p><strong>Phone:</strong> <a href="tel:${notification.customerPhone}">${notification.customerPhone}</a></p>
+            <p><strong>Event Date:</strong> ${new Date(notification.eventDate).toLocaleDateString()}</p>
+            <p><strong>Event Time:</strong> ${notification.eventTime}</p>
+            <p><strong>Guests:</strong> ${notification.guests}</p>
+            ${notification.message ? `<p><strong>Message:</strong> ${notification.message}</p>` : ''}
+          `;
+          actions = `
+            <a href="mailto:${notification.customerEmail}" class="btn btn-primary">Reply via Email</a>
+            <a href="tel:${notification.customerPhone}" class="btn btn-secondary">Call Customer</a>
+          `;
+        } else if (isContact) {
+          content = `
+            <p><strong>Customer:</strong> ${notification.customerName}</p>
+            <p><strong>Email:</strong> <a href="mailto:${notification.customerEmail}">${notification.customerEmail}</a></p>
+            <p><strong>Message:</strong></p>
+            <div style="background: #f5f5f5; padding: 10px; border-radius: 5px; margin: 10px 0;">
+              ${notification.message}
+            </div>
+          `;
+          actions = `
+            <a href="mailto:${notification.customerEmail}" class="btn btn-primary">Reply via Email</a>
+          `;
+        }
+
+        return `
+          <div class="notification-card ${notification.type}">
+            <div class="notification-header">
+              <span class="notification-type ${notification.type}">
+                ${isBooking ? '📅 Booking Request' : '💬 Contact Form'}
+              </span>
+              <span class="notification-time">
+                ${notification.timestamp.toLocaleString()}
+              </span>
+            </div>
+            <div class="notification-content">
+              ${content}
+            </div>
+            <div class="notification-actions">
+              ${actions}
+              <button class="btn" onclick="markAsRead(${notification.id})" style="background: #666; color: white;">
+                Mark as Read
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function markAsRead(notificationId) {
+      const notification = notifications.find(n => n.id === notificationId);
+      if (notification) {
+        notification.status = 'read';
+        loadNotifications();
+        updateStats();
+      }
+    }
+
+    function updateStats() {
+      const totalBookings = notifications.filter(n => n.type === 'booking').length;
+      const totalContacts = notifications.filter(n => n.type === 'contact').length;
+      
+      const today = new Date();
+      const todayNotifications = notifications.filter(n => 
+        n.timestamp.toDateString() === today.toDateString()
+      ).length;
+
+      document.getElementById('totalBookings').textContent = totalBookings;
+      document.getElementById('totalContacts').textContent = totalContacts;
+      document.getElementById('todayNotifications').textContent = todayNotifications;
+    }
+
+    // Load notifications on page load
+    document.addEventListener('DOMContentLoaded', function() {
+      loadNotifications();
+      updateStats();
+    });
+
+    // Auto-refresh every 30 seconds
+    setInterval(() => {
+      loadNotifications();
+      updateStats();
+    }, 30000);
+  </script>
+</body>
+</html> 

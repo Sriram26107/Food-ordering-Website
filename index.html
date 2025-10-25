@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PL Catering - Premium Catering Services</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8f9fa;
+    }
+
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      padding: 1rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+    }
+
+    .nav-menu a:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 80px;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      font-weight: bold;
+      color: white;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero-text p {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 2rem;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: white;
+      color: #ff6b35;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      color: #ff6b35;
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      text-align: center;
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    /* Features Section */
+    .features {
+      padding: 5rem 0;
+      background: white;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 3rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 1px solid #f0f0f0;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    .feature-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* Menu Preview Section */
+    .menu-preview {
+      padding: 5rem 0;
+      background: #f8f9fa;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .menu-image {
+      height: 200px;
+      background: linear-gradient(45deg, #ff6b35, #f7931e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3rem;
+    }
+
+    .menu-content {
+      padding: 1.5rem;
+    }
+
+    .menu-content h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+
+    .menu-content p {
+      color: #666;
+      margin-bottom: 1rem;
+    }
+
+    .menu-price {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ff6b35;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      padding: 5rem 0;
+      background: white;
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: #f8f9fa;
+      padding: 2rem;
+      border-radius: 15px;
+      border-left: 4px solid #ff6b35;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 1rem;
+      color: #555;
+    }
+
+    .testimonial-author {
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* Footer */
+    .footer {
+      background: #2c3e50;
+      color: white;
+      padding: 3rem 0 1rem;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 1rem;
+      color: #ff6b35;
+    }
+
+    .footer-section p, .footer-section a {
+      color: #bdc3c7;
+      text-decoration: none;
+      line-height: 1.8;
+    }
+
+    .footer-section a:hover {
+      color: #ff6b35;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid #34495e;
+      color: #bdc3c7;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .cta-buttons {
+        justify-content: center;
+      }
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #ff6b35;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .fab:hover {
+      transform: scale(1.1);
+      background: #f7931e;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav-container">
+      <a href="#" class="logo">🍽️ PL</a>
+      <ul class="nav-menu">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>Delicious Catering<br>Delivered to You</h1>
+        <p>Experience the finest South Indian cuisine with our premium catering services. From intimate gatherings to grand celebrations, we bring authentic flavors to your special occasions.</p>
+        <div class="cta-buttons">
+          <a href="booking.html" class="btn btn-primary">Book Now</a>
+          <a href="menu.html" class="btn btn-secondary">View Menu</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div style="width: 400px; height: 400px; background: rgba(255,255,255,0.1); border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 4rem;">
+          🍛
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">Why Choose Us?</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🌟</div>
+          <h3>Premium Quality</h3>
+          <p>We use only the finest ingredients and traditional recipes to ensure authentic taste and quality in every dish.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🚚</div>
+          <h3>Fast Delivery</h3>
+          <p>Timely delivery guaranteed. We ensure your food arrives fresh and hot, right when you need it.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👨‍🍳</div>
+          <h3>Expert Chefs</h3>
+          <p>Our experienced chefs bring years of expertise in South Indian cuisine to create memorable dining experiences.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💰</div>
+          <h3>Best Prices</h3>
+          <p>Competitive pricing without compromising on quality. Get the best value for your money.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎉</div>
+          <h3>Event Specialists</h3>
+          <p>From weddings to corporate events, we specialize in catering for all types of celebrations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📞</div>
+          <h3>24/7 Support</h3>
+          <p>Round-the-clock customer support to assist you with bookings and special requests.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Preview Section -->
+  <section class="menu-preview">
+    <div class="container">
+      <h2 class="section-title">Popular Dishes</h2>
+      <div class="menu-grid">
+        <div class="menu-card">
+          <div class="menu-image">🍛</div>
+          <div class="menu-content">
+            <h3>Biryani Special</h3>
+            <p>Fragrant basmati rice cooked with tender meat and aromatic spices</p>
+            <div class="menu-price">₹250/plate</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-image">🥘</div>
+          <div class="menu-content">
+            <h3>Dosa Combo</h3>
+            <p>Crispy dosas served with sambar, chutney, and potato filling</p>
+            <div class="menu-price">₹180/plate</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-image">🍲</div>
+          <div class="menu-content">
+            <h3>Curry Feast</h3>
+            <p>Assorted vegetable and meat curries with rice and breads</p>
+            <div class="menu-price">₹300/plate</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <div class="menu-image">🍰</div>
+          <div class="menu-content">
+            <h3>Dessert Platter</h3>
+            <p>Traditional Indian sweets and modern desserts</p>
+            <div class="menu-price">₹150/plate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <div class="container">
+      <h2 class="section-title">What Our Customers Say</h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Amazing food and excellent service! The biryani was absolutely delicious and the delivery was on time. Highly recommended!"</p>
+          <p class="testimonial-author">- Priya Sharma</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Best catering service for our wedding! The food was authentic and everyone loved it. Thank you PL!"</p>
+          <p class="testimonial-author">- Rajesh Kumar</p>
+        </div>
+        <div class="testimonial-card">
+          <p class="testimonial-text">"Professional service and mouth-watering food. The dosas were crispy and the chutneys were perfect. Will order again!"</p>
+          <p class="testimonial-author">- Meera Patel</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>PL Catering</h3>
+          <p>Bringing authentic South Indian flavors to your special occasions. Quality food, professional service, unforgettable experiences.</p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <p><a href="menu.html">Our Menu</a></p>
+          <p><a href="booking.html">Book Now</a></p>
+          <p><a href="about.html">About Us</a></p>
+          <p><a href="contact.html">Contact</a></p>
+        </div>
+        <div class="footer-section">
+          <h3>Contact Info</h3>
+          <p>📞 +91 9698036330</p>
+          <p>📧 lakshmicatering774@gmail.com</p>
+          <p>📍 Coimbatore, Tamil Nadu</p>
+        </div>
+        <div class="footer-section">
+          <h3>Services</h3>
+          <p>Wedding Catering</p>
+          <p>Corporate Events</p>
+          <p>Birthday Parties</p>
+          <p>Home Delivery</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 PL Catering. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Button -->
+  <a href="booking.html" class="fab">📞</a>
+</body>
+</html> 
+   

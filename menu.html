@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Menu - PL Catering</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f8f9fa;
+    }
+
+    /* Header Styles */
+    .header {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      padding: 1rem 0;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 2rem;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-menu a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 0.5rem 1rem;
+      border-radius: 25px;
+    }
+
+    .nav-menu a:hover {
+      background: rgba(255,255,255,0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      padding: 120px 0 60px;
+      text-align: center;
+      color: white;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* Menu Navigation */
+    .menu-nav {
+      background: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 80px;
+      z-index: 999;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      border-bottom: 1px solid #e9ecef;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: #f8f9fa;
+      color: #333;
+      text-decoration: none;
+      padding: 0.8rem 1.5rem;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+      white-space: nowrap;
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      border-color: #ff6b35;
+    }
+
+    /* Menu Container */
+    .menu-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 2rem 4rem 2rem;
+    }
+
+    .menu-section {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+      padding: 3rem;
+      margin-bottom: 3rem;
+      display: none;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .menu-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: #ff6b35;
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      border-radius: 2px;
+    }
+
+    .category-title {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #333;
+      margin: 3rem 0 2rem 0;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid #ff6b35;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .category-icon {
+      font-size: 2rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .menu-card {
+      background: #f8f9fa;
+      border-radius: 15px;
+      padding: 2rem;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: all 0.3s ease;
+      border: 1px solid #e9ecef;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+    }
+
+    .menu-card h4 {
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #ff6b35;
+      margin-bottom: 1rem;
+      text-align: center;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #ff6b35;
+    }
+
+    .menu-list {
+      list-style: none;
+    }
+
+    .menu-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #e9ecef;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .menu-list li:last-child {
+      border-bottom: none;
+    }
+
+    .menu-list li::before {
+      content: '🍽️';
+      position: absolute;
+      left: 0;
+      top: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .options-section {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .options-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #856404;
+      margin-bottom: 1rem;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .options-list li {
+      padding: 0.3rem 0;
+      color: #856404;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+
+    .options-list li::before {
+      content: '✨';
+      position: absolute;
+      left: 0;
+      font-size: 0.8rem;
+    }
+
+    /* Special Menus */
+    .special-menu {
+      background: linear-gradient(135deg, #ff6b35, #f7931e);
+      color: white;
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem 0;
+      box-shadow: 0 10px 30px rgba(255, 107, 53, 0.3);
+    }
+
+    .special-menu h4 {
+      color: white;
+      border-bottom-color: rgba(255,255,255,0.3);
+    }
+
+    .special-menu .menu-list li {
+      border-bottom-color: rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.9);
+    }
+
+    .special-menu .menu-list li::before {
+      content: '👑';
+    }
+
+    /* Footer */
+    .footer {
+      background: #2c3e50;
+      color: white;
+      padding: 3rem 0 1rem;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .footer h3 {
+      color: #ff6b35;
+      margin-bottom: 1rem;
+    }
+
+    .footer p {
+      color: #bdc3c7;
+      line-height: 1.8;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .menu-container {
+        padding: 2rem 1rem;
+      }
+
+      .menu-section {
+        padding: 2rem;
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #ff6b35;
+      color: white;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      text-decoration: none;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+
+    .fab:hover {
+      transform: scale(1.1);
+      background: #f7931e;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">🍽️ PL</a>
+      <ul class="nav-menu">
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="booking.html">Book Now</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Our Delicious Menu</h1>
+      <p>Experience authentic South Indian cuisine with our carefully curated menu. From traditional breakfast to elaborate wedding feasts, we bring the finest flavors to your table.</p>
+    </div>
+  </section>
+
+  <!-- Menu Navigation -->
+  <div class="menu-nav">
+    <div class="container">
+      <div class="nav-buttons">
+        <a href="#breakfast" class="nav-btn">🌅 Breakfast</a>
+        <a href="#lunch" class="nav-btn">🍽️ Lunch</a>
+        <a href="#evening" class="nav-btn">☕ Evening Tiffin</a>
+        <a href="#dinner" class="nav-btn">🌙 Dinner</a>
+        <a href="#pondugal" class="nav-btn">🎉 Pondugal</a>
+        <a href="#kerala" class="nav-btn">🌴 Kerala</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu Content -->
+  <div class="menu-container">
+    <!-- Breakfast Section -->
+    <div class="menu-section active" id="breakfast">
+      <h2 class="category-title">
+        <span class="category-icon">🌅</span>
+        Breakfast
+      </h2>
+      
+      <h3 style="color: #1a237e; margin-bottom: 1rem; font-size: 1.3rem;">Wedding Menu Breakfast</h3>
+      
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h4>Menu 1 - ₹280/plate</h4>
+          <ul class="menu-list">
+            <li>Kasi Halwa / Carrot Halwa</li>
+            <li>Idly</li>
+            <li>Pongal</li>
+            <li>Chutney – 2</li>
+            <li>Podi</li>
+            <li>Gosthu / Sambar</li>
+            <li>Poori</li>
+            <li>Masala / Chenna</li>
+            <li>Medhu Vadai</li>
+            <li>Coffee</li>
+          </ul>
+        </div>
+
+        <div class="menu-card">
+          <h4>Menu 2 - ₹320/plate</h4>
+          <ul class="menu-list">
+            <li>Pineapple Pudding</li>
+            <li>Idly</li>
+            <li>Mini Uthappam / Idiyappam</li>
+            <li>Pongal</li>
+            <li>Chutney – 2</li>
+            <li>Podi</li>
+            <li>Gosthu / Sambar</li>
+            <li>Poori</li>
+            <li>Masala / Chenna</li>
+            <li>Medhu Vadai</li>
+            <li>Coffee</li>
+          </ul>
+        </div>
+
+        <div class="menu-card">
+          <h4>Menu 3 - ₹250/plate</h4>
+          <ul class="menu-list">
+            <li>Kesari</li>
+            <li>Idly</li>
+            <li>Pongal</li>
+            <li>Chutney</li>
+            <li>Gosthu / Sambar</li>
+            <li>Medhu Vadai</li>
+            <li>Coffee</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="options-section">
+        <h4 class="options-title">Additional Options</h4>
+        <ul class="options-list">
+          <li>Sweet Varities</li>
+          <li>Mini Idly</li>
+          <li>Rava Idly</li>
+          <li>Sambar Idly</li>
+          <li>5 Tastes Uthappam</li>
+          <li>Dosa Varities</li>
+          <li>Poori Varities</li>
+          <li>Vada Curry</li>
+          <li>Seva Varities</li>
+          <li>Upma Varities</li>
+          <li>Kichadi</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Lunch Section -->
+    <div class="menu-section" id="lunch">
+      <h2 class="category-title">
+        <span class="category-icon">🍽️</span>
+        Lunch
+      </h2>
+      
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h4>Menu 1 - ₹450/plate</h4>
+          <ul class="menu-list">
+            <li>Payasam</li>
+            <li>Thayir Pachadi</li>
+            <li>Sweet Pachadi</li>
+            <li>Urulai / Vazzhai Curry</li>
+            <li>Mixed Veg. Curry / Paruppu Usili</li>
+            <li>Koottu or Aviyal</li>
+            <li>Pickle</li>
+            <li>Sweet</li>
+            <li>Vadai</li>
+            <li>Chips</li>
+            <li>Paruppu</li>
+            <li>Ghee</li>
+            <li>Appalam</li>
+            <li>Mixed Veg. Sambar</li>
+            <li>Vatral Kuzhambu / More Kuzhambu</li>
+            <li>Rasam</li>
+            <li>Butter mIlk</li>
+            <li>Variety Rice</li>
+            <li>Beeda / Betel Leaves</li>
+          </ul>
+        </div>
+
+        <div class="menu-card">
+          <h4>Menu 2 - ₹380/plate</h4>
+          <ul class="menu-list">
+            <li>Payasam</li>
+            <li>Thayir Pachadi</li>
+            <li>Veg Curry</li>
+            <li>Koottu or Aviyal</li>
+            <li>Pickle</li>
+            <li>Paruppu</li>
+            <li>Ghee</li>
+            <li>Appalam</li>
+            <li>Sambar</li>
+            <li>Vatral Kuzhambu / More Kuzhambu</li>
+            <li>Rasam</li>
+            <li>Butter mIlk</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="options-section">
+        <h4 class="options-title">Additional Options</h4>
+        <ul class="options-list">
+          <li>Payasam Varieties</li>
+          <li>Thayir Pachadi Varieties</li>
+          <li>Sweet Varieties</li>
+          <li>Fruit Pachadi</li>
+          <li>Curry Varieties</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Evening Tiffin Section -->
+    <div class="menu-section" id="evening">
+      <h2 class="category-title">
+        <span class="category-icon">☕</span>
+        Evening Tiffin
+      </h2>
+      
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h4>Menu - ₹180/plate</h4>
+          <ul class="menu-list">
+            <li>Sweet</li>
+            <li>Upma / Kichadi</li>
+            <li>Seva Varities</li>
+            <li>Chutney</li>
+            <li>Mysore / Aloo Bonda</li>
+            <li>Coffee</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="options-section">
+        <h4 class="options-title">Other Options</h4>
+        <ul class="options-list">
+          <li>Upma Varities</li>
+          <li>Bonda Varities</li>
+          <li>Sweet Varities</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Dinner Section -->
+    <div class="menu-section" id="dinner">
+      <h2 class="category-title">
+        <span class="category-icon">🌙</span>
+        Dinner
+      </h2>
+      
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h4>Menu 1 - ₹550/plate</h4>
+          <ul class="menu-list">
+            <li>Badham Geer / Paal Payasam</li>
+            <li>Gulab jamun</li>
+            <li>Fruit Pachadi</li>
+            <li>Veg Brinji / Veg Fried Rice</li>
+            <li>Onion Raitha</li>
+            <li>Bese Bella Bath</li>
+            <li>Chapathi</li>
+            <li>Chenna / Panneer Masala</li>
+            <li>Veg Roll</li>
+            <li>White Rice</li>
+            <li>Rasam</li>
+            <li>Curd Rice</li>
+            <li>Vadam / Papad</li>
+            <li>Chips</li>
+          </ul>
+        </div>
+
+        <div class="menu-card">
+          <h4>Menu 2 - ₹650/plate</h4>
+          <ul class="menu-list">
+            <li>Gulab Jamun</li>
+            <li>Cutlet / Veg Roll / French Fries</li>
+            <li>Poori /Chapathy/Naan / Fulka</li>
+            <li>Chenna / Kuruma / Daal / Panner / Aloo Gobi / Tava Veg</li>
+            <li>Bindi Fry / Gob Fry / Baby Corn Fry</li>
+            <li>Veg. Pualav / Kashmiri Pulav / Ghee Rice / Jeera Rice / Navarathna Pulav</li>
+            <li>Onion Raitha / Mix Veg Raitha / Boondhi Raitha</li>
+            <li>Bisibelabath</li>
+            <li>Chips/ Mini Papad / Variety Vadam</li>
+            <li>Potato Finger Curry / Cabbage Curry</li>
+            <li>White Rice - Pineapple Rasam / Rasabath</li>
+            <li>Bahalabath</li>
+            <li>Avakka , Vattral Kuzhambu , Fried Chilly</li>
+            <li>Ice Cream / Kulfi</li>
+            <li>Beeda</li>
+            <li>Dry Fruits Pachadi / Pineapple Pachadi</li>
+          </ul>
+        </div>
+
+        <div class="menu-card">
+          <h4>Menu 3 - ₹480/plate</h4>
+          <ul class="menu-list">
+            <li>Stuffed Kala Jamun</li>
+            <li>Malai Sandwich</li>
+            <li>Black Channa and Peanut</li>
+            <li>Spring Roll</li>
+            <li>Golden Fry Baby Corn</li>
+            <li>Palak Poori</li>
+            <li>Butter Naan</li>
+            <li>Phulka</li>
+            <li>Tava Veg</li>
+            <li>Aloo Jeera</li>
+            <li>Dal Fry</li>
+            <li>Veg Pulav</li>
+            <li>Raita - Onion</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pondugal Samayal Section -->
+    <div class="menu-section" id="pondugal">
+      <h2 class="category-title">
+        <span class="category-icon">🎉</span>
+        Pondugal Samayal
+      </h2>
+      
+      <div class="menu-grid">
+        <div class="special-menu">
+          <h4>Tanjore Special - ₹750/plate</h4>
+          <ul class="menu-list">
+            <li>Palpayasam</li>
+            <li>Thair Pachadi</li>
+            <li>Kosimalli</li>
+            <li>Mango Pachadi</li>
+            <li>Thani Kootu</li>
+            <li>White Pumpkin Kootu</li>
+            <li>Vazhaka Kari</li>
+            <li>Avarakai Kari</li>
+            <li>Pawakai Pitalai</li>
+            <li>Rasam</li>
+            <li>Thokayal</li>
+            <li>Ulundu Vada</li>
+            <li>Poli</li>
+            <li>3 Fruits</li>
+            <li>Dal, Rice, Ghee</li>
+            <li>Curd / B.Milk</li>
+          </ul>
+        </div>
+
+        <div class="special-menu">
+          <h4>Palakad Special - ₹720/plate</h4>
+          <ul class="menu-list">
+            <li>Palpayasam</li>
+            <li>Paruppu Payasam</li>
+            <li>Thair Pachadi</li>
+            <li>Sweet Pachadi</li>
+            <li>Kootu Kari</li>
+            <li>Brinjal Puli Kootu</li>
+            <li>Payari Thovaran</li>
+            <li>Appam</li>
+            <li>Vazhaka Kari</li>
+            <li>Rasam</li>
+            <li>Thokayal</li>
+            <li>Ulundu Vada</li>
+            <li>Poli</li>
+            <li>3 Fruits</li>
+            <li>Dal, Rice, Ghee</li>
+            <li>Curd / B.milk</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kerala Lunch Section -->
+    <div class="menu-section" id="kerala">
+      <h2 class="category-title">
+        <span class="category-icon">🌴</span>
+        Kerala Lunch
+      </h2>
+      
+      <div class="menu-grid">
+        <div class="menu-card">
+          <h4>Menu - ₹580/plate</h4>
+          <ul class="menu-list">
+            <li>Paruppu / Chakka Pradman</li>
+            <li>Pachadi</li>
+            <li>Kichadi</li>
+            <li>Kootu Kari / Erissery</li>
+            <li>Kalan / Mango Pulissery</li>
+            <li>Olan / Stew</li>
+            <li>Avial</li>
+            <li>Thovaran</li>
+            <li>Sambar</li>
+            <li>Rasam</li>
+            <li>Chips - 2 Types</li>
+            <li>Pickles - 2 Types</li>
+            <li>Pappadam Big, Small</li>
+            <li>Pazham</li>
+            <li>Curd / Butter milk</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <h3>PL Catering</h3>
+      <p>Bringing authentic South Indian flavors to your special occasions</p>
+      <p>📞 +91 9698036330 | 📧 lakshmicatering774@gmail.com</p>
+    </div>
+  </footer>
+
+  <!-- Floating Action Button -->
+  <a href="booking.html" class="fab">📞</a>
+
+  <script>
+    // Tab functionality for menu sections
+    document.querySelectorAll('.nav-btn').forEach(button => {
+      button.addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // Remove active class from all buttons and sections
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.menu-section').forEach(section => section.classList.remove('active'));
+        
+        // Add active class to clicked button
+        this.classList.add('active');
+        
+        // Show the corresponding section
+        const targetId = this.getAttribute('href').substring(1);
+        const targetSection = document.getElementById(targetId);
+        
+        if (targetSection) {
+          targetSection.classList.add('active');
+        }
+      });
+    });
+
+    // Initialize with breakfast section active
+    document.addEventListener('DOMContentLoaded', function() {
+      // Show breakfast section by default
+      document.getElementById('breakfast').classList.add('active');
+      document.querySelector('.nav-btn').classList.add('active');
+    });
+  </script>
+</body>
+</html> 
